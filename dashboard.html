@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventi - Mi Cuenta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="header-gradient p-4 rounded-4 mb-5">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-4 fw-bold"><i class="fas fa-calendar-alt me-3"></i>Eventi</h1>
+                <p class="lead mb-0">Explora y reserva tus actividades favoritas</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <div class="d-inline-block me-3">
+                    <i class="fas fa-user-circle me-1"></i>
+                    <span id="userEmail">Cargando...</span>
+                </div>
+                <button class="btn btn-danger rounded-pill px-4" id="btnCerrarSesion">
+                    <i class="fas fa-sign-out-alt me-2"></i>Salir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestañas para usuarios normales -->
+    <ul class="nav nav-tabs justify-content-center mb-4" id="mainTab" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" id="explore-tab" data-bs-toggle="tab" data-bs-target="#explore" type="button">
+                <i class="fas fa-compass me-2"></i>Explorar Eventos
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button">
+                <i class="fas fa-ticket-alt me-2"></i>Mis Reservaciones
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- Explorar Eventos -->
+        <div class="tab-pane fade show active" id="explore" role="tabpanel">
+            <div class="row mb-4">
+                <div class="col-md-8 mx-auto">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Buscar evento...">
+                    </div>
+                </div>
+            </div>
+            <div id="actividadesContainer" class="row g-4">
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-spinner" role="status"></div>
+                    <p>Cargando eventos...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mis Reservaciones -->
+        <div class="tab-pane fade" id="register" role="tabpanel">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="form-card p-4 mb-4">
+                        <h3 class="mb-4 text-center"><i class="fas fa-plus-circle me-2"></i>Nueva Reservación</h3>
+                        <form id="registroForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Nombre Completo *</label>
+                                    <input type="text" id="nombreCompleto" class="form-control form-modern" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">DPI *</label>
+                                    <input type="text" id="dpi" class="form-control form-modern" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Teléfono *</label>
+                                    <input type="tel" id="telefono" class="form-control form-modern" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Domicilio</label>
+                                    <input type="text" id="domicilio" class="form-control form-modern">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Género</label>
+                                    <select id="genero" class="form-select form-modern">
+                                        <option>Masculino</option>
+                                        <option>Femenino</option>
+                                        <option>Otro</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Seleccionar Actividad *</label>
+                                    <select id="actividadSelect" class="form-select form-modern" required>
+                                        <option value="">-- Elige una actividad --</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-reservar w-100 py-2 rounded-pill">
+                                <i class="fas fa-check-circle me-2"></i>Reservar mi lugar
+                            </button>
+                        </form>
+                        <div id="reservaMensaje" class="mt-3 text-center"></div>
+                    </div>
+                    
+                    <h4 class="mb-3"><i class="fas fa-list-ul me-2"></i>Mis Reservaciones Activas</h4>
+                    <div id="listaReservacionesContainer" class="row g-3">
+                        <div class="col-12 text-center py-5">
+                            <div class="spinner-border text-spinner" role="status"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/actividades.js"></script>
+<script src="js/registro.js"></script>
+<script src="js/consultas.js"></script>
+
+<script>
+    firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+            document.getElementById('userEmail').textContent = user.email;
+        }
+    });
+    
+    document.getElementById('btnCerrarSesion').addEventListener('click', cerrarSesion);
+    
+    // Cargar datos específicos del usuario
+    if (typeof cargarMisReservaciones === 'function') {
+        cargarMisReservaciones();
+    }
+</script>
+</body>
+</html>

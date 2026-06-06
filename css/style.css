@@ -1,0 +1,260 @@
+/* Paleta de colores: #AAFAC8, #C7FFED, #BBC8CA, #B592A0, #9C7178 */
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #C7FFED 0%, #AAFAC8 100%);
+    min-height: 100vh;
+    padding-bottom: 2rem;
+}
+
+/* Header */
+.header-gradient {
+    background: linear-gradient(120deg, #B592A0 0%, #9C7178 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.btn-admin {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    transition: all 0.3s ease;
+    padding: 10px 24px;
+}
+
+.btn-admin:hover {
+    background: white;
+    color: #9C7178;
+}
+
+/* Pestañas */
+.nav-tabs {
+    border-bottom: 2px solid #BBC8CA;
+}
+
+.nav-tabs .nav-link {
+    color: #5c4b51;
+    font-weight: 600;
+    border: none;
+    padding: 12px 28px;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #9C7178;
+    background: rgba(181, 146, 160, 0.1);
+    border-radius: 12px 12px 0 0;
+}
+
+.nav-tabs .nav-link.active {
+    color: #9C7178;
+    border-bottom: 3px solid #9C7178;
+}
+
+/* Buscador */
+.search-wrapper {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #B592A0;
+    z-index: 10;
+}
+
+.search-input {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    border: 2px solid #BBC8CA;
+    border-radius: 60px;
+    background: white;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #B592A0;
+    box-shadow: 0 0 0 3px rgba(181, 146, 160, 0.2);
+}
+
+/* Tarjetas de eventos */
+.card-event {
+    border: none;
+    border-radius: 24px;
+    background: white;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    height: 100%;
+}
+
+.card-event:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(156, 113, 120, 0.2);
+}
+
+.event-title {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.event-type {
+    background: #B592A0;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+}
+
+.progress-capacity {
+    height: 6px;
+    border-radius: 3px;
+    background: #e9ecef;
+}
+
+.progress-fill {
+    background: #9C7178;
+    height: 100%;
+    border-radius: 3px;
+}
+
+.badge-capacity {
+    background: #C7FFED;
+    color: #2c5f4a;
+    font-weight: 500;
+    padding: 4px 12px;
+}
+
+/* Formulario */
+.form-card {
+    background: white;
+    border-radius: 32px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.form-modern {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 10px 16px;
+}
+
+.form-modern:focus {
+    border-color: #B592A0;
+    box-shadow: 0 0 0 3px rgba(181, 146, 160, 0.2);
+    outline: none;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #5c4b51;
+}
+
+.btn-reservar {
+    background: linear-gradient(135deg, #B592A0 0%, #9C7178 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-reservar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(156, 113, 120, 0.3);
+}
+
+/* Ticket de reservación */
+.ticket-card {
+    background: white;
+    border-left: 6px solid #B592A0;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ticket-card:hover {
+    transform: translateX(5px);
+}
+
+.btn-refresh {
+    background: #B592A0;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+}
+
+.btn-refresh:hover {
+    background: #9C7178;
+}
+
+/* Modal */
+.modal-artistic {
+    border-radius: 32px;
+    overflow: hidden;
+}
+
+.modal-header-custom {
+    background: linear-gradient(135deg, #B592A0 0%, #9C7178 100%);
+    color: white;
+    border: none;
+}
+
+.btn-artistic-save {
+    background: #9C7178;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 40px;
+}
+
+.btn-artistic-save:hover {
+    background: #B592A0;
+}
+
+/* Admin list */
+.admin-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.admin-item {
+    background: #f8f9fa;
+    transition: all 0.2s;
+}
+
+.admin-item:hover {
+    background: #C7FFED;
+}
+
+/* Utilidades */
+.text-spinner {
+    color: #9C7178;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .nav-tabs .nav-link {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}

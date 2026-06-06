@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventi - Panel Administrativo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-badge {
+            background: #9C7178;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-4">
+    <!-- Header Admin -->
+    <div class="header-gradient p-4 rounded-4 mb-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="display-4 fw-bold"><i class="fas fa-crown me-3"></i>Eventi Admin</h1>
+                <p class="lead mb-0">Panel de control - Gestión completa</p>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <span class="admin-badge me-3">
+                    <i class="fas fa-shield-alt me-1"></i>Administrador
+                </span>
+                <span id="adminEmail" class="me-3">Cargando...</span>
+                <button class="btn btn-danger rounded-pill px-4" id="btnCerrarSesion">
+                    <i class="fas fa-sign-out-alt me-2"></i>Salir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestañas Admin -->
+    <ul class="nav nav-tabs justify-content-center mb-4" id="adminTab" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" id="actividades-tab" data-bs-toggle="tab" data-bs-target="#actividades" type="button">
+                <i class="fas fa-calendar-plus me-2"></i>Gestionar Actividades
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="reservaciones-tab" data-bs-toggle="tab" data-bs-target="#reservaciones" type="button">
+                <i class="fas fa-users me-2"></i>Todas las Reservaciones
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="usuarios-tab" data-bs-toggle="tab" data-bs-target="#usuarios" type="button">
+                <i class="fas fa-user-friends me-2"></i>Usuarios
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- Gestión de Actividades -->
+        <div class="tab-pane fade show active" id="actividades" role="tabpanel">
+            <div class="card card-event p-4 mb-4">
+                <h4><i class="fas fa-plus-circle me-2"></i>Crear/Editar Actividad</h4>
+                <form id="actividadFormModal">
+                    <input type="hidden" id="actividadId">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre del Evento *</label>
+                            <input type="text" id="nombre" class="form-control form-modern" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Tipo de Evento</label>
+                            <input type="text" id="tipoEvento" class="form-control form-modern">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Fecha *</label>
+                            <input type="date" id="fecha" class="form-control form-modern" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Hora *</label>
+                            <input type="time" id="hora" class="form-control form-modern" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Duración (min)</label>
+                            <input type="number" id="duracion" class="form-control form-modern" value="60">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Capacidad Máxima *</label>
+                            <input type="number" id="capacidadMaxima" class="form-control form-modern" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Ocupados</label>
+                            <input type="number" id="ocupados" class="form-control form-modern" readonly value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Estado</label>
+                            <select id="estado" class="form-select form-modern">
+                                <option>Activo</option>
+                                <option>Finalizado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-artistic-save">Guardar Actividad</button>
+                        <button type="button" id="cancelarEdit" class="btn btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+            
+            <h4 class="mb-3"><i class="fas fa-list me-2"></i>Listado de Actividades</h4>
+            <div id="listaAdminActividades" class="admin-list"></div>
+        </div>
+
+        <!-- Todas las Reservaciones -->
+        <div class="tab-pane fade" id="reservaciones" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4><i class="fas fa-users me-2"></i>Todas las Reservaciones del Sistema</h4>
+                <button id="refreshAdminReservas" class="btn btn-refresh rounded-pill">
+                    <i class="fas fa-sync-alt me-2"></i>Actualizar
+                </button>
+            </div>
+            <div id="adminReservacionesContainer" class="row g-3">
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-spinner" role="status"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gestión de Usuarios -->
+        <div class="tab-pane fade" id="usuarios" role="tabpanel">
+            <h4 class="mb-3"><i class="fas fa-user-friends me-2"></i>Usuarios Registrados</h4>
+            <div id="listaUsuariosContainer" class="row">
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-spinner" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/actividades.js"></script>
+<script src="js/admin.js"></script>
+
+<script>
+    firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+            document.getElementById('adminEmail').textContent = user.email;
+        }
+    });
+    
+    document.getElementById('btnCerrarSesion').addEventListener('click', cerrarSesion);
+    
+    // Inicializar funciones de admin
+    if (typeof cargarAdminActividades === 'function') cargarAdminActividades();
+    if (typeof cargarTodasReservaciones === 'function') cargarTodasReservaciones();
+    if (typeof cargarUsuarios === 'function') cargarUsuarios();
+    
+    document.getElementById('refreshAdminReservas')?.addEventListener('click', () => {
+        if (typeof cargarTodasReservaciones === 'function') cargarTodasReservaciones();
+    });
+</script>
+</body>
+</html>
